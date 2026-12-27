@@ -9,6 +9,7 @@
 <meta property="og:type" content="website">
 <meta name="keywords" content="AI提示词,提示词教程,ChatGPT提示词,Claude,Agent,AI教程,prompt">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231677ff%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>AI</text></svg>">
+<link rel="manifest" href="/manifest.json">
 <link rel="canonical" href="https://tools-site-kk7x.onrender.com/">
 <meta property="og:image" content="https://raw.githubusercontent.com/ll999ll/ai-prompt-academy/main/assets/showcase.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -152,6 +153,12 @@ body.dark aside a.on{background:#1a2c4d}
 .sharebtn{background:#fff;color:var(--primary);border:1px solid #bcd7ff;padding:9px 18px;border-radius:999px;cursor:pointer;font-size:14px;font-family:inherit;font-weight:600}
 body.dark .sharebtn{background:#131e33}
 .cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+.daily{background:#fff;border:1px solid #e8f0fa;border-radius:18px;padding:20px 22px;margin-top:18px;text-align:left;box-shadow:0 4px 20px rgba(16,35,63,.06)}
+body.dark .daily{background:#131e33}
+.daily .dt{font-weight:800;font-size:16px;color:var(--primary)}
+.daily h3{margin:8px 0 6px;font-size:18px}
+.daily p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 12px;max-width:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI 提示词学院","url":"https://tools-site-kk7x.onrender.com/","description":"每天更新的 AI 提示词教程与可复制模板，覆盖提问、写作、决策、Agent、编程、学习、营销、数据、图片、视频十大场景。","inLanguage":"zh-CN"}</script>
 </head>
@@ -177,6 +184,7 @@ body.dark .sharebtn{background:#131e33}
 <div class="stat"><b>每日</b><span>自动更新</span></div>
 </div>
 <a class="cta" href="https://github.com/ll999ll/ai-prompt-academy" target="_blank">⭐ 在 GitHub 给个 Star，支持每日更新</a>
+<div class="daily" id="dailyTpl"></div>
 <div class="catpanel"><div class="pt"><span>热门分类</span><a href="#templates">全部模板 ›</a></div><div class="catgrid"><a href="#cat-ask">💬 提问技巧<small>查看模板</small></a><a href="#cat-write">✍️ 写作办公<small>查看模板</small></a><a href="#cat-decide">🧭 决策分析<small>查看模板</small></a><a href="#cat-agent">🦾 Agent 进阶<small>查看模板</small></a><a href="#cat-video">🎬 AI 视频<small>查看模板</small></a><a href="#cat-code">💻 编程开发<small>查看模板</small></a><a href="#cat-study">📚 学习考试<small>查看模板</small></a><a href="#cat-market">📣 营销运营<small>查看模板</small></a><a href="#cat-data">📊 数据分析<small>查看模板</small></a><a href="#cat-image">🎨 图片生成<small>查看模板</small></a></div></div>
 </header>
 
@@ -293,7 +301,7 @@ const T=[
 ["write","寫作辦公","不滿意別全重寫，一次只修一處","整篇重寫容易把好的部分也改掉。先給一段你滿意的舊文讓它學語氣，再指定只改某一處，其餘原封不動。","這是我以前寫得滿意的一段，請學它的用詞和語氣：【貼舊文】\n\n下面這篇只改【第幾段／哪個問題，例如第二段語氣太嚴肅，改親切一點】，其他部分一字不動。改完後用一行說明你改了什麼。\n\n【貼待改內容】"],
 ["write","寫作辦公","零散經歷變簡歷要點，缺數據先問","把雜亂的工作經歷和目標崗位一起給 AI，讓它量化成果、對齊崗位關鍵詞；關鍵數字缺失時先反問，而不是替你編。","你是一名專業簡歷顧問。根據我下面未整理的經歷，為【目標崗位】寫4條簡歷要點：每條以強動詞開頭，盡量量化結果，對齊崗位描述的關鍵詞，符合 ATS 篩選習慣。如果缺少關鍵數據，先問我，不要自行編造數字。\n\n崗位描述：【貼上】\n我的經歷：【貼上】"],
 ["ask","提问技巧","不会写提示词？先让 AI 帮你改提示词","想法说不清时别硬凑长提示词。先把粗糙想法丢给 AI，让它改写成可执行的提示词，你确认后再让它照着执行，等于多了一道质检。","请把我的想法优化成可执行的提示词。我的粗糙想法是：【随口描述，不用组织语言】。请改写成包含角色、背景、任务、输出格式和边界的完整提示词；信息不足的地方用【】标出要我补充的项，不要替我编。改完先给我看，等我确认后再按这条提示词执行。"],
-["agent","Agent 进阶","一句话起一队子代理：use a workflow","批量扫几十个文件时，长提示词靠对话记循环很容易漏。让 Agent 先写编排脚本调度子代理并行干活，主对话只收汇总表。","use a workflow。任务：【批量任务，例如排查全仓库旧接口调用并补齐参数校验】。请先写编排脚本再执行：把任务按互不重叠的文件切分给子代理并行处理，绝不让两个子代理同时改同一文件；脚本负责遍历、重试和汇总。最后只给我一张汇总表：每个文件的处理结果、校验是否通过、失败原因。"],,
+["agent","Agent 进阶","一句话起一队子代理：use a workflow","批量扫几十个文件时，长提示词靠对话记循环很容易漏。让 Agent 先写编排脚本调度子代理并行干活，主对话只收汇总表。","use a workflow。任务：【批量任务，例如排查全仓库旧接口调用并补齐参数校验】。请先写编排脚本再执行：把任务按互不重叠的文件切分给子代理并行处理，绝不让两个子代理同时改同一文件；脚本负责遍历、重试和汇总。最后只给我一张汇总表：每个文件的处理结果、校验是否通过、失败原因。"],
 ["ask", "提问技巧", "给两个例子，AI 就懂格式", "格式语气说不清时，给2-3个样例比写十句形容词管用。", "照下面例子的格式和语气处理新内容，不要解释规则。\n例1 输入：【】→ 输出：【】\n例2 输入：【】→ 输出：【】\n现在处理：【新内容】"],
 ["ask", "提问技巧", "同一问题问三遍，取共识", "重要判断让 AI 用三种角度独立作答，只信三者一致的部分。", "问题：【】。请独立做三遍：第一遍直觉判断，第二遍列证据推导，第三遍故意唱反调。三遍结论一致的标「高置信」，不一致的列出分歧点和还缺什么信息，最后给最终建议。"],
 ["write", "写作办公", "会议纪要：只压缩，不总结", "「总结」会让 AI 自行取舍删掉关键结论；要求只压缩成固定结构，信息不增不减。", "把下面转写稿整理成结构化纪要，只用原文明确出现的信息，不评价、不推测。结构：一、结论（无则写暂无明确结论）二、关键信息三、讨论要点四、行动项（事项+负责人+截止，未注明就写未注明）五、开放问题。\n【粘贴转写稿】"],
@@ -373,6 +381,10 @@ function shareTpl(btn){const card=btn.closest('.card');const title=card.querySel
 const tb=document.getElementById('themeBtn');function setTheme(d){document.body.classList.toggle('dark',d);tb.textContent=d?'☀️':'🌙';localStorage.setItem('theme',d?'dark':'light')}
 tb.onclick=()=>setTheme(!document.body.classList.contains('dark'));
 if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&matchMedia('(prefers-color-scheme: dark)').matches))setTheme(true);
+</script>
+
+<script>
+(function(){const day=Math.floor(Date.now()/864e5);const t=T[day%T.length];const el=document.getElementById('dailyTpl');if(el)el.innerHTML='<span class="dt">📅 今日模板 · '+t[1]+'</span><h3>'+t[2]+'</h3><p>'+t[3]+'</p><button class="copy" onclick="navigator.clipboard.writeText(T['+(day%T.length)+'][4]);toast(\'今日模板已复制\')">复制今日模板</button> <button class="sharebtn" onclick="location.hash=\'#templates\'">看全部 →</button>'})();
 </script>
 </body>
 </html>
