@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费工具箱 - JSON格式化/Base64/密码生成/时间戳转换</title>
+<meta name="description" content="免费在线工具箱：JSON格式化、Base64编解码、强密码生成、时间戳转换、字数统计、URL编码、UUID生成。无需注册，打开即用，数据不上传。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1115;color:#e8eaf0}
+header{padding:32px 16px 8px;text-align:center}h1{margin:0;font-size:30px}header p{color:#9aa3b2}
+main{max-width:860px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:#181c24;border:1px solid #262c38;border-radius:14px;padding:18px}
+.card h2{margin:0 0 12px;font-size:18px}
+textarea,input[type=text]{width:100%;background:#0f1115;color:#e8eaf0;border:1px solid #2c3342;border-radius:8px;padding:10px;font-size:14px}
+textarea{min-height:90px;resize:vertical;font-family:ui-monospace,monospace}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{background:#3b82f6;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+button.ghost{background:#262c38}
+.out{margin-top:10px;word-break:break-all;color:#a7f3d0;font-family:ui-monospace,monospace;font-size:14px;white-space:pre-wrap}
+.tip{text-align:center;border-color:#7c5c10;background:#1d1a10}
+.tip .addr{font-family:ui-monospace,monospace;word-break:break-all;color:#fbbf24;font-size:15px;margin:10px 0}
+footer{text-align:center;color:#6b7280;padding:24px;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>🧰 免费工具箱</h1><p>无需注册 · 打开即用 · 所有处理都在你的浏览器本地完成，数据不上传</p></header>
+<main>
+<section class="card"><h2>JSON 格式化</h2>
+<textarea id="jsonIn" placeholder='粘贴 JSON，如 {"a":1}'></textarea>
+<div class="row"><button onclick="fmtJson()">格式化</button><button class="ghost" onclick="minJson()">压缩</button><button class="ghost" onclick="copyText('jsonOut')">复制结果</button></div>
+<div class="out" id="jsonOut"></div></section>
+
+<section class="card"><h2>Base64 编解码</h2>
+<textarea id="b64In" placeholder="输入文本"></textarea>
+<div class="row"><button onclick="b64e()">编码</button><button class="ghost" onclick="b64d()">解码</button><button class="ghost" onclick="copyText('b64Out')">复制结果</button></div>
+<div class="out" id="b64Out"></div></section>
+
+<section class="card"><h2>强密码生成</h2>
+<div class="row"><button onclick="genPw()">生成 16 位强密码</button><button class="ghost" onclick="copyText('pwOut')">复制</button></div>
+<div class="out" id="pwOut"></div></section>
+
+<section class="card"><h2>时间戳转换</h2>
+<input type="text" id="tsIn" placeholder="输入秒级时间戳，如 1766880000；留空显示当前时间">
+<div class="row"><button onclick="tsConv()">转换</button></div>
+<div class="out" id="tsOut"></div></section>
+
+<section class="card"><h2>字数统计 / URL 编码 / UUID</h2>
+<textarea id="miscIn" placeholder="输入文本"></textarea>
+<div class="row"><button onclick="countWords()">字数统计</button><button class="ghost" onclick="urlEnc()">URL 编码</button><button class="ghost" onclick="urlDec()">URL 解码</button><button class="ghost" onclick="genUuid()">生成 UUID</button></div>
+<div class="out" id="miscOut"></div></section>
+
+<section class="card tip"><h2>☕ 觉得好用？请作者喝杯咖啡</h2>
+<p>本站免费无广告，靠打赏维持。USDT 赞赏（<span id="usdtNet">TRC20</span>）：</p>
+<div id="qr" style="display:flex;justify-content:center;margin:12px 0"></div>
+<div class="addr" id="usdtAddr">TWCUn5tnhvauHV3gg3FvKCTkHUEeLG5EwY</div>
+<div class="row" style="justify-content:center"><button onclick="copyText('usdtAddr')">复制地址</button></div>
+<p style="color:#9aa3b2;font-size:13px">转账前请核对网络，错链无法找回。</p></section>
+</main>
+<footer>免费工具箱 · 数据本地处理，不收集任何信息</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+new QRCode($('qr'),{text:'TWCUn5tnhvauHV3gg3FvKCTkHUEeLG5EwY',width:180,height:180});
+function copyText(id){navigator.clipboard.writeText($(id).innerText).then(()=>alert('已复制'))}
+function fmtJson(){try{$('jsonOut').innerText=JSON.stringify(JSON.parse($('jsonIn').value),null,2)}catch(e){$('jsonOut').innerText='JSON 格式错误：'+e.message}}
+function minJson(){try{$('jsonOut').innerText=JSON.stringify(JSON.parse($('jsonIn').value))}catch(e){$('jsonOut').innerText='JSON 格式错误：'+e.message}}
+function b64e(){$('b64Out').innerText=btoa(unescape(encodeURIComponent($('b64In').value)))}
+function b64d(){try{$('b64Out').innerText=decodeURIComponent(escape(atob($('b64In').value.trim())))}catch(e){$('b64Out').innerText='解码失败，请检查输入'}}
+function genPw(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*';const a=new Uint32Array(16);crypto.getRandomValues(a);$('pwOut').innerText=[...a].map(n=>c[n%c.length]).join('')}
+function tsConv(){const v=$('tsIn').value.trim();const s=v?parseInt(v):Math.floor(Date.now()/1000);$('tsOut').innerText='时间戳 '+s+'\n本地时间 '+new Date(s*1000).toLocaleString('zh-CN')+'\nUTC '+new Date(s*1000).toUTCString()}
+function countWords(){const t=$('miscIn').value;$('miscOut').innerText='字符数 '+t.length+'，中文 '+(t.match(/[\u4e00-\u9fa5]/g)||[]).length+'，英文单词 '+(t.match(/[A-Za-z]+/g)||[]).length+'，行数 '+(t?t.split('\n').length:0)}
+function urlEnc(){$('miscOut').innerText=encodeURIComponent($('miscIn').value)}
+function urlDec(){try{$('miscOut').innerText=decodeURIComponent($('miscIn').value)}catch(e){$('miscOut').innerText='解码失败'}}
+function genUuid(){$('miscOut').innerText=crypto.randomUUID()}
+</script>
+</body>
+</html>
