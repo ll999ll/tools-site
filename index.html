@@ -67,13 +67,42 @@ summary{cursor:pointer;font-weight:600;font-size:16px}details p{color:var(--mute
 footer{text-align:center;color:#6e6e73;padding:44px 22px;font-size:13px;line-height:1.9;border-top:1px solid var(--line);margin-top:60px}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
+
+/* 多级菜单布局 */
+.layout{display:flex;max-width:1280px;margin:auto;align-items:flex-start}
+aside{position:sticky;top:49px;width:248px;flex:0 0 248px;height:calc(100vh - 49px);overflow-y:auto;padding:26px 14px 40px;border-right:1px solid var(--line);scrollbar-width:none}
+aside::-webkit-scrollbar{display:none}
+aside .grp{font-size:12px;font-weight:600;color:#6e6e73;letter-spacing:.06em;margin:22px 12px 8px;text-transform:uppercase}
+aside a{display:flex;justify-content:space-between;align-items:center;color:#e8e8ed;font-size:15px;padding:9px 12px;border-radius:10px;transition:.15s}
+aside a:hover{background:rgba(255,255,255,.07)}
+aside a.on{background:rgba(41,151,255,.16);color:#2997ff;font-weight:600}
+aside a .cnt{font-size:12px;color:#6e6e73;background:rgba(255,255,255,.07);padding:1px 8px;border-radius:999px}
+aside .sub{margin-left:14px;border-left:1px solid var(--line);padding-left:6px}
+.content{flex:1;min-width:0}
+.view{display:none}.view.on{display:block;animation:fade .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.crumb{color:#6e6e73;font-size:13px;margin:34px 0 -54px}
+.crumb b{color:#e8e8ed;font-weight:600}
+@media(max-width:860px){aside{display:none}}
+/* 顶部下拉菜单 */
+nav .links .dd{position:relative;display:inline-block}
+nav .links .menu{position:absolute;top:calc(100% + 14px);right:0;min-width:210px;background:rgba(29,29,31,.92);backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--line);border-radius:16px;padding:8px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:.22s;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+nav .links .dd:hover .menu,nav .links .dd:focus-within .menu{opacity:1;pointer-events:auto;transform:none}
+nav .links .menu a{display:block;margin:0;padding:9px 14px;border-radius:10px;font-size:14px;color:#e8e8ed}
+nav .links .menu a:hover{background:rgba(255,255,255,.09)}
+nav .links .menu .mh{font-size:11px;color:#6e6e73;padding:8px 14px 4px;letter-spacing:.06em}
 </style>
 </head>
 <body>
 <nav><div class="in"><div class="logo">AI <span>提示词学院</span></div>
-<div class="links"><a href="#method">核心方法</a><a href="#templates">提示词模板</a><a href="#roadmap">学习路线</a><a href="#agent">Agent 进阶</a><a href="#creators">博主推荐</a><a href="#faq">常见问题</a><a href="#tip">赞赏</a></div></div></nav>
+<div class="links">
+<a href="#home">首页</a>
+<span class="dd"><a href="#templates">教程 ▾</a><span class="menu"><span class="mh">提示词模板库</span><a href="#cat-ask">提问技巧</a><a href="#cat-write">写作办公</a><a href="#cat-decide">决策分析</a><a href="#cat-agent">Agent 进阶</a><a href="#cat-video">AI 视频</a><a href="#cat-code">编程开发</a><a href="#cat-study">学习考试</a><a href="#cat-market">营销运营</a><a href="#cat-data">数据分析</a><a href="#cat-image">图片生成</a></span></span>
+<span class="dd"><a href="#roadmap">学习 ▾</a><span class="menu"><a href="#roadmap">学习路线</a><a href="#agent-guide">Agent 进阶</a><a href="#creators">博主推荐</a></span></span>
+<span class="dd"><a href="#faq">更多 ▾</a><span class="menu"><a href="#faq">常见问题</a><a href="#changelog">更新日志</a><a href="#tip">赞赏支持</a><a href="https://github.com/ll999ll/ai-prompt-academy" target="_blank">GitHub 仓库</a></span></span>
+</div></div></nav>
 
-<header class="hero">
+<div class="layout"><aside id="side"></aside><div class="content"><header class="hero">
 <span class="badge">内容整理自 X 社区实战分享 · 原创改写 · 持续更新</span>
 <h1>把 AI 用出<br><span class="grad">十倍生产力</span></h1>
 <p>大多数人用不好 AI，不是模型不行，是提问方式不对。这里把 X 上验证有效的提示词方法拆成可复制的模板：提问、写作、决策、编程、视频，一套打通。</p>
@@ -151,6 +180,7 @@ footer{text-align:center;color:#6e6e73;padding:44px 22px;font-size:13px;line-hei
 <h2 class="sec">更新日志</h2>
 <p class="sub">每日更新记录，最新在前。</p>
 <div class="log">
+<b>2026-12-28</b> · 多级菜单改版：侧边栏二级导航 + 顶部下拉菜单，内容分视图不再平铺<br>
 <b>2026-12-28</b> · UI 大改版：Apple 设计语言（毛玻璃导航、大标题、滚动浮现动画）<br>
 <b>2026-12-28</b> · 新增 X 博主推荐板块（12 位，附主页链接）<br>
 <b>2026-12-28</b> · 大扩容：新增 20 个模板补全编程/学习/营销/数据/图片五大场景，总数 38，分类扩至 10 个<br>
@@ -169,6 +199,7 @@ footer{text-align:center;color:#6e6e73;padding:44px 22px;font-size:13px;line-hei
 </section>
 </main>
 
+</div></div>
 <footer>
 AI 提示词学院 · 方法来源：X 社区公开分享（@lwssfxhj、@JasperDai999、@poteto、@zdk003zdk 等）、Instagram 公开分享（@ethan.reed1026、@superxinglin）、Google 官方博客、飞飞的AI实验室、Facebook 公开分享（Li Xiao Fei），经整理改写，版权归原作者<br>
 模板为原创表达，可自由复制使用
@@ -225,6 +256,42 @@ function copyAddr(){navigator.clipboard.writeText(document.getElementById('usdtA
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll('h2.sec,.step,.card,details,.log,.tip,.stat').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 new QRCode(document.getElementById('qr'),{text:'TWCUn5tnhvauHV3gg3FvKCTkHUEeLG5EwY',width:180,height:180});
+</script>
+
+<script>
+(function(){
+const cats=[["ask","提问技巧"],["write","写作办公"],["decide","决策分析"],["agent","Agent 进阶"],["video","AI 视频"],["code","编程开发"],["study","学习考试"],["market","营销运营"],["data","数据分析"],["image","图片生成"]];
+const main=document.querySelector('main');
+// 按 h2.sec / section.tip 切分组
+const groups={};let cur='home';groups.home=[document.querySelector('.hero')];
+[...main.children].forEach(el=>{
+  if(el.matches('h2.sec')){const id=el.id||el.textContent;cur={'method':'home','templates':'templates','roadmap':'roadmap','agent':'agent-guide','creators':'creators','faq':'faq'}[id]||(el.textContent.includes('更新日志')?'changelog':cur);}
+  if(el.matches('section.tip'))cur='tip';
+  (groups[cur]=groups[cur]||[]).push(el);
+});
+const views={};
+Object.entries(groups).forEach(([k,els])=>{const d=document.createElement('div');d.className='view';d.id='view-'+k;els[0].before(d);els.forEach(e=>d.appendChild(e));views[k]=d;});
+// 侧边多级菜单
+const counts={};T.forEach(t=>counts[t[0]]=(counts[t[0]]||0)+1);
+document.getElementById('side').innerHTML=
+ '<div class="grp">开始</div><a href="#home" data-v="home">🏠 首页 · 核心方法</a>'+
+ '<div class="grp">教程中心</div><a href="#templates" data-v="templates">📚 全部模板<span class="cnt">'+T.length+'</span></a><div class="sub">'+
+ cats.map(c=>'<a href="#cat-'+c[0]+'" data-v="cat-'+c[0]+'">'+c[1]+'<span class="cnt">'+(counts[c[0]]||0)+'</span></a>').join('')+'</div>'+
+ '<div class="grp">进阶学习</div><a href="#roadmap" data-v="roadmap">🗺️ 学习路线</a><a href="#agent-guide" data-v="agent-guide">🦾 Agent 进阶</a><a href="#creators" data-v="creators">🐦 博主推荐</a>'+
+ '<div class="grp">更多</div><a href="#faq" data-v="faq">❓ 常见问题</a><a href="#changelog" data-v="changelog">📝 更新日志</a><a href="#tip" data-v="tip">☕ 赞赏支持</a>';
+function show(v){
+  let view=v,cat=null;
+  if(v.startsWith('cat-')){view='templates';cat=v.slice(4);}
+  if(!views[view])view='home';
+  Object.values(views).forEach(d=>d.classList.remove('on'));
+  views[view].classList.add('on');
+  if(view==='templates'){const f=cat||'all';document.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));render(f);}
+  document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  window.scrollTo({top:0});
+}
+function route(){show((location.hash||'#home').slice(1));}
+window.addEventListener('hashchange',route);route();
+})();
 </script>
 </body>
 </html>
