@@ -98,6 +98,36 @@ summary{cursor:pointer;font-weight:600;font-size:15.5px}details p{color:var(--mu
 footer{background:#fff;text-align:center;color:#94a7bd;padding:36px 20px;font-size:13.5px;line-height:1.9;margin-top:44px;border-top:1px solid var(--line)}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
+
+/* PromptLab style */
+body{background:linear-gradient(180deg,#eaf2fd,#f6faff 420px)}
+nav{box-shadow:0 1px 12px rgba(22,119,255,.08);border-bottom:0}
+.logo:before{content:"✦";background:linear-gradient(135deg,#1677ff,#4f46e5);border-radius:10px}
+aside{background:#fff;border-radius:18px;margin-top:16px;padding:18px 10px 30px;box-shadow:0 4px 20px rgba(16,35,63,.07);height:calc(100vh - 93px)}
+aside a.on{background:#e8f2ff;box-shadow:none}
+.hero{text-align:left;background:linear-gradient(115deg,#dbeafe,#eff6ff 55%,#e0e7ff);border-radius:22px;margin-top:16px;padding:44px 40px 36px;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:36px;top:26px;font-size:120px;color:rgba(22,119,255,.14);line-height:1}
+.hero .badge{background:rgba(255,255,255,.75)}
+h1{font-size:clamp(38px,5.4vw,56px);margin:18px 0 12px}
+.hero p{margin:0;max-width:560px}
+.herobtns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;position:relative;z-index:2}
+.herobtns .cta{margin:0}
+.herobtns .ghost{display:inline-block;background:#fff;color:var(--ink);padding:12px 24px;border-radius:999px;font-weight:600;font-size:15.5px;border:1px solid var(--line)}
+.herosearch{margin:24px 0 0;max-width:560px;border-radius:999px;position:relative;z-index:2}
+.herosearch button{border-radius:999px}
+.hot{text-align:left}
+.stats{justify-content:flex-start;margin-top:26px}
+.stat{border-radius:14px;padding:12px 24px;min-width:110px}
+.catpanel{background:#fff;box-shadow:0 4px 20px rgba(16,35,63,.07);max-width:none}
+.catpanel .pt{color:var(--ink)} .catpanel .pt a{color:var(--primary)}
+.catgrid a{background:#f8fbff;border:1px solid #e8f0fa;padding:18px 8px;border-radius:16px}
+.catgrid a:hover{border-color:#bcd7ff;box-shadow:0 8px 20px rgba(22,119,255,.14)}
+.card{border:1px solid #e8f0fa;border-radius:18px}
+.card .copy{align-self:flex-end}
+.tag{background:#eef4ff}
+h2.sec:before{display:none}
+.filters button.on{box-shadow:0 4px 14px rgba(22,119,255,.35)}
+@media(max-width:860px){.hero{padding:32px 22px 28px}.hero:after{font-size:72px;right:16px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI 提示词学院","url":"https://tools-site-kk7x.onrender.com/","description":"每天更新的 AI 提示词教程与可复制模板，覆盖提问、写作、决策、Agent、编程、学习、营销、数据、图片、视频十大场景。","inLanguage":"zh-CN"}</script>
 </head>
@@ -112,8 +142,9 @@ footer{background:#fff;text-align:center;color:#94a7bd;padding:36px 20px;font-si
 
 <div class="layout"><aside id="side"></aside><div class="content"><header class="hero">
 <span class="badge">内容整理自 X 社区实战分享 · 原创改写 · 持续更新</span>
-<h1>把 AI 用出<br><span class="grad">十倍生产力</span></h1>
-<p>大多数人用不好 AI，不是模型不行，是提问方式不对。这里把 X 上验证有效的提示词方法拆成可复制的模板：提问、写作、决策、编程、视频，一套打通。</p>
+<h1>让 AI <span class="grad">更懂你</span></h1>
+<p>精选 38 个高质量中文提示词模板，覆盖十大场景，一键复制，即刻高效创作。每天从 X 社区收集新玩法，原创改写后自动更新。</p>
+<div class="herobtns"><a class="cta" href="#templates">浏览全部模板 →</a><a class="ghost" href="#roadmap">▶ 新手入门教程</a></div>
 <div class="herosearch"><input id="heroQ" placeholder="搜模板：比如 简历 / 决策 / 视频 / Bug"><button onclick="heroSearch()">开始搜索</button></div>
 <div class="hot">热搜：<a href="#cat-ask">提问技巧</a><a href="#cat-agent">Agent</a><a href="#cat-code">编程</a><a href="#cat-video">AI 视频</a><a href="#creators">博主推荐</a></div>
 <div class="stats">
@@ -122,7 +153,7 @@ footer{background:#fff;text-align:center;color:#94a7bd;padding:36px 20px;font-si
 <div class="stat"><b>每日</b><span>自动更新</span></div>
 </div>
 <a class="cta" href="https://github.com/ll999ll/ai-prompt-academy" target="_blank">⭐ 在 GitHub 给个 Star，支持每日更新</a>
-<div class="catpanel"><div class="pt"><span>⚡ 热门教程分类</span><a href="#templates">全部模板 ›</a></div><div class="catgrid"><a href="#cat-ask">💬 提问技巧<small>查看模板</small></a><a href="#cat-write">✍️ 写作办公<small>查看模板</small></a><a href="#cat-decide">🧭 决策分析<small>查看模板</small></a><a href="#cat-agent">🦾 Agent 进阶<small>查看模板</small></a><a href="#cat-video">🎬 AI 视频<small>查看模板</small></a><a href="#cat-code">💻 编程开发<small>查看模板</small></a><a href="#cat-study">📚 学习考试<small>查看模板</small></a><a href="#cat-market">📣 营销运营<small>查看模板</small></a><a href="#cat-data">📊 数据分析<small>查看模板</small></a><a href="#cat-image">🎨 图片生成<small>查看模板</small></a></div></div>
+<div class="catpanel"><div class="pt"><span>热门分类</span><a href="#templates">全部模板 ›</a></div><div class="catgrid"><a href="#cat-ask">💬 提问技巧<small>查看模板</small></a><a href="#cat-write">✍️ 写作办公<small>查看模板</small></a><a href="#cat-decide">🧭 决策分析<small>查看模板</small></a><a href="#cat-agent">🦾 Agent 进阶<small>查看模板</small></a><a href="#cat-video">🎬 AI 视频<small>查看模板</small></a><a href="#cat-code">💻 编程开发<small>查看模板</small></a><a href="#cat-study">📚 学习考试<small>查看模板</small></a><a href="#cat-market">📣 营销运营<small>查看模板</small></a><a href="#cat-data">📊 数据分析<small>查看模板</small></a><a href="#cat-image">🎨 图片生成<small>查看模板</small></a></div></div>
 </header>
 
 <main>
