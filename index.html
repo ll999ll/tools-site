@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 提示词学院 - 提示词教程与 AI 使用指南</title>
+<meta property="og:title" content="AI 提示词学院 - 每天更新的提示词教程">
+<meta property="og:description" content="16+ 可复制提示词模板，每天从 X 社区找新玩法原创改写。提问、写作、决策、Agent、AI 视频一套打通。">
+<meta property="og:type" content="website">
+<meta name="keywords" content="AI提示词,提示词教程,ChatGPT提示词,Claude,Agent,AI教程,prompt">
 <meta name="description" content="系统学习 AI 提示词：提问技巧、角色设定、结构化输出、Agent 工作流、AI 视频提示词。附可复制模板，内容整理自 X 社区实战分享并原创改写。">
 <style>
 :root{--bg:#07090f;--panel:#0e1220;--panel2:#131829;--line:#232a42;--text:#eef1f8;--muted:#98a2bd;--accent:#7c6cff;--accent2:#22d3ee;--gold:#fbbf24}
@@ -42,11 +46,20 @@ h2.sec{font-size:26px;margin:44px 0 6px}.sub{color:var(--muted);margin:0 0 20px;
 .tip.addr{font-family:ui-monospace,monospace;word-break:break-all;color:var(--gold);font-size:16px;margin:14px 0}
 #qr{display:flex;justify-content:center;margin:16px 0}#qr img,#qr canvas{background:#fff;padding:10px;border-radius:12px}
 footer{text-align:center;color:#5b6478;padding:34px 20px;font-size:13px;line-height:1.8}
+.search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--text);font-size:15px;margin-top:6px;outline:none}
+.search:focus{border-color:var(--accent)}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.road .step{position:relative}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{color:var(--muted);line-height:1.7;margin:10px 0 0}
+.log{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px;color:var(--muted);line-height:2}
+.log b{color:var(--text)}
+.cta{display:inline-block;margin-top:22px;background:linear-gradient(90deg,var(--accent),#5b8cff);color:#fff;padding:12px 26px;border-radius:12px;font-weight:700}
 </style>
 </head>
 <body>
 <nav><div class="in"><div class="logo">AI <span>提示词学院</span></div>
-<div class="links"><a href="#method">核心方法</a><a href="#templates">提示词模板</a><a href="#agent">Agent 进阶</a><a href="#tip">赞赏</a></div></div></nav>
+<div class="links"><a href="#method">核心方法</a><a href="#templates">提示词模板</a><a href="#roadmap">学习路线</a><a href="#agent">Agent 进阶</a><a href="#faq">常见问题</a><a href="#tip">赞赏</a></div></div></nav>
 
 <header class="hero">
 <span class="badge">内容整理自 X 社区实战分享 · 原创改写 · 持续更新</span>
@@ -55,8 +68,9 @@ footer{text-align:center;color:#5b6478;padding:34px 20px;font-size:13px;line-hei
 <div class="stats">
 <div class="stat"><b>16</b><span>实战模板</span></div>
 <div class="stat"><b>5</b><span>应用场景</span></div>
-<div class="stat"><b>0</b><span>注册门槛</span></div>
+<div class="stat"><b>每日</b><span>自动更新</span></div>
 </div>
+<a class="cta" href="https://github.com/ll999ll/ai-prompt-academy" target="_blank">⭐ 在 GitHub 给个 Star，支持每日更新</a>
 </header>
 
 <main>
@@ -74,7 +88,18 @@ footer{text-align:center;color:#5b6478;padding:34px 20px;font-size:13px;line-hei
 <div class="filters">
 <button class="on" data-f="all">全部</button><button data-f="ask">提问技巧</button><button data-f="write">写作办公</button><button data-f="decide">决策分析</button><button data-f="agent">Agent 进阶</button><button data-f="video">AI 视频</button>
 </div>
-<div class="grid" id="grid"></div>
+<input class="search" id="search" placeholder="🔍 搜索模板：试试「简历」「决策」「视频」…">
+<div class="grid" id="grid" style="margin-top:16px"></div>
+<p class="sub" id="empty" style="display:none;text-align:center;padding:30px 0">没找到匹配的模板，换个关键词试试。</p>
+
+<h2 class="sec" id="roadmap">学习路线：从新手到 Agent 高手</h2>
+<p class="sub">不用一次学完。按这个顺序，每周攻克一级，一个月后你用 AI 的方式会完全不同。</p>
+<div class="road">
+<div class="step"><div class="n">Lv.1</div><h3>会提问</h3><p>先掌握四个零件和「让 AI 先采访你」。目标：一次说清需求，返工减半。</p></div>
+<div class="step"><div class="n">Lv.2</div><h3>会验收</h3><p>结论先行、严格审稿人、验收标准写进提示词。目标：AI 输出直接能用，不用大改。</p></div>
+<div class="step"><div class="n">Lv.3</div><h3>会决策</h3><p>方案对比+明确推荐、下单前挑毛病、核实「免费」。目标：重要决定都有数据和反方意见。</p></div>
+<div class="step"><div class="n">Lv.4</div><h3>会养 Agent</h3><p>立长期规矩、每日扫描、百分制打分、你拍板。目标：AI 自己进化，你只做选择题。</p></div>
+</div>
 
 <h2 class="sec" id="agent">Agent 进阶：让 AI 自己进化</h2>
 <p class="sub">X 上最火的玩法：给你的 AI 助手定一套长期规则，再让它定期扫描社区新玩法、打分筛选、经你批准后更新自己。下面是可直接落地的版本。</p>
@@ -83,6 +108,20 @@ footer{text-align:center;color:#5b6478;padding:34px 20px;font-size:13px;line-hei
 <div class="step"><div class="n">B</div><h3>定期扫描</h3><p>每天或每周扫一遍 X 上的新功能、新提示词、新工作流，只看增量，不重复推荐。</p></div>
 <div class="step"><div class="n">C</div><h3>百分制打分</h3><p>契合度 30、省时 20、质量提升 20、易用性 15、使用频率 15。80 分以上才推荐，每次最多 3 条。</p></div>
 <div class="step"><div class="n">D</div><h3>你拍板</h3><p>每条建议你选采用、不采用或详细咨询。拒绝的记下原因，永不重复推；采用的必须实测验证。</p></div>
+</div>
+
+<h2 class="sec" id="faq">常见问题</h2>
+<p class="sub">新用户最常问的几个问题。</p>
+<details><summary>这些模板适用于哪些 AI？</summary><p>ChatGPT、Claude、DeepSeek、豆包、Kimi 等主流对话 AI 通用。把模板里【】换成你的情况直接发送即可。</p></details>
+<details><summary>内容多久更新一次？</summary><p>每天自动更新：扫描 X 等社区的新玩法，百分制打分筛选，原创改写成新模板后同步更新本站和 GitHub 仓库。没有值得加的内容时不硬凑。</p></details>
+<details><summary>模板可以商用吗？</summary><p>可以。模板为原创表达，采用 MIT 协议，复制、修改、商用都行，保留出处更佳。</p></details>
+<details><summary>为什么有些模板是繁体字？</summary><p>部分模板改写自繁体中文社区分享，保留原味。发给 AI 时它完全看得懂，你也可以让它顺手转成简体。</p></details>
+
+<h2 class="sec">更新日志</h2>
+<p class="sub">每日更新记录，最新在前。</p>
+<div class="log">
+<b>2026-12-28</b> · 新增 3 个模板（验收标准、一次只修一处、简历要点），上线学习路线、搜索、FAQ；GitHub 仓库 ai-prompt-academy 发布<br>
+<b>2026-12-28</b> · 网站改版为 AI 提示词学院，首批 13 个模板上线
 </div>
 
 <section class="tip" id="tip">
@@ -121,8 +160,8 @@ const T=[
 ["write","寫作辦公","零散經歷變簡歷要點，缺數據先問","把雜亂的工作經歷和目標崗位一起給 AI，讓它量化成果、對齊崗位關鍵詞；關鍵數字缺失時先反問，而不是替你編。","你是一名專業簡歷顧問。根據我下面未整理的經歷，為【目標崗位】寫4條簡歷要點：每條以強動詞開頭，盡量量化結果，對齊崗位描述的關鍵詞，符合 ATS 篩選習慣。如果缺少關鍵數據，先問我，不要自行編造數字。\n\n崗位描述：【貼上】\n我的經歷：【貼上】"],
 ];
 const grid=document.getElementById('grid');
-function render(f){grid.innerHTML=T.filter(t=>f==='all'||t[0]===f).map(t=>`<article class="card"><span class="tag">${t[1]}</span><h3>${t[2]}</h3><p>${t[3]}</p><div class="prompt">${t[4]}</div><button class="copy" onclick="copyPrompt(this)">复制模板</button></article>`).join('')}
-render('all');
+let curF='all';function render(f){curF=f;const q=document.getElementById('search').value.trim();const list=T.filter(t=>(f==='all'||t[0]===f)&&(!q||(t[1]+t[2]+t[3]+t[4]).includes(q)));document.getElementById('empty').style.display=list.length?'none':'block';grid.innerHTML=list.map(t=>`<article class="card"><span class="tag">${t[1]}</span><h3>${t[2]}</h3><p>${t[3]}</p><div class="prompt">${t[4]}</div><button class="copy" onclick="copyPrompt(this)">复制模板</button></article>`).join('')}
+render('all');document.getElementById('search').addEventListener('input',()=>render(curF));
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.f)});
 function copyPrompt(btn){navigator.clipboard.writeText(btn.parentElement.querySelector('.prompt').innerText).then(()=>{btn.innerText='已复制 ✓';setTimeout(()=>btn.innerText='复制模板',1500)})}
 function copyAddr(){navigator.clipboard.writeText(document.getElementById('usdtAddr').innerText).then(()=>alert('地址已复制'))}
