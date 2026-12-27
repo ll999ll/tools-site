@@ -8,6 +8,10 @@
 <meta property="og:description" content="18+ 可复制提示词模板，每天从 X 社区找新玩法原创改写。提问、写作、决策、Agent、AI 视频一套打通。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="AI提示词,提示词教程,ChatGPT提示词,Claude,Agent,AI教程,prompt">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231677ff%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>AI</text></svg>">
+<link rel="canonical" href="https://tools-site-kk7x.onrender.com/">
+<meta property="og:image" content="https://raw.githubusercontent.com/ll999ll/ai-prompt-academy/main/assets/showcase.webp">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="系统学习 AI 提示词：提问技巧、角色设定、结构化输出、Agent 工作流、AI 视频提示词。附可复制模板，内容整理自 X 社区实战分享并原创改写。">
 <style>
 :root{--bg:#eef4fa;--card:#fff;--primary:#1677ff;--ink:#10233f;--muted:#64748b;--line:#e2eaf3;--badge:#e8f2ff;--orange:#f59e0b}
@@ -135,6 +139,19 @@ h2.sec:before{display:none}
 #toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#10233f;color:#fff;padding:12px 24px;border-radius:999px;font-size:14.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 30px rgba(16,35,63,.3)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #topBtn{position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;border:0;background:var(--primary);color:#fff;font-size:19px;cursor:pointer;box-shadow:0 8px 22px rgba(22,119,255,.4);display:none;z-index:98}
+
+body.dark{--bg:#0b1220;--card:#131e33;--ink:#e6eefc;--muted:#93a7c4;--line:#22345a;--badge:#1a2c4d;background:linear-gradient(180deg,#0b1220,#0e1830 420px)}
+body.dark nav,body.dark aside,body.dark .card,body.dark .step,body.dark details,body.dark .log,body.dark .tip,body.dark .stat,body.dark .catpanel,body.dark footer{background:#131e33;color:var(--ink)}
+body.dark .hero{background:linear-gradient(115deg,#12264d,#16294f 55%,#1e1b4b)}
+body.dark .prompt{background:#0d1830;color:#bcd3f5}
+body.dark .catgrid a{background:#0d1830;border-color:#22345a;color:var(--ink)}
+body.dark .filters button,body.dark .search,body.dark .herosearch{background:#131e33;color:var(--ink);border-color:#22345a}
+body.dark aside a,body.dark nav .links a{color:#c7d7f2}
+body.dark aside a.on{background:#1a2c4d}
+#themeBtn{background:none;border:1px solid var(--line);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px;margin-left:14px;vertical-align:middle}
+.sharebtn{background:#fff;color:var(--primary);border:1px solid #bcd7ff;padding:9px 18px;border-radius:999px;cursor:pointer;font-size:14px;font-family:inherit;font-weight:600}
+body.dark .sharebtn{background:#131e33}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI 提示词学院","url":"https://tools-site-kk7x.onrender.com/","description":"每天更新的 AI 提示词教程与可复制模板，覆盖提问、写作、决策、Agent、编程、学习、营销、数据、图片、视频十大场景。","inLanguage":"zh-CN"}</script>
 </head>
@@ -145,7 +162,7 @@ h2.sec:before{display:none}
 <span class="dd"><a href="#templates">教程 ▾</a><span class="menu"><span class="mh">提示词模板库</span><a href="#cat-ask">提问技巧</a><a href="#cat-write">写作办公</a><a href="#cat-decide">决策分析</a><a href="#cat-agent">Agent 进阶</a><a href="#cat-video">AI 视频</a><a href="#cat-code">编程开发</a><a href="#cat-study">学习考试</a><a href="#cat-market">营销运营</a><a href="#cat-data">数据分析</a><a href="#cat-image">图片生成</a></span></span>
 <span class="dd"><a href="#roadmap">学习 ▾</a><span class="menu"><a href="#roadmap">学习路线</a><a href="#agent-guide">Agent 进阶</a><a href="#creators">博主推荐</a></span></span>
 <span class="dd"><a href="#faq">更多 ▾</a><span class="menu"><a href="#faq">常见问题</a><a href="#changelog">更新日志</a><a href="#tip">赞赏支持</a><a href="https://github.com/ll999ll/ai-prompt-academy" target="_blank">GitHub 仓库</a></span></span>
-</div></div></nav>
+<button id="themeBtn" title="深色模式">🌙</button></div></div></nav>
 
 <div class="layout"><aside id="side"></aside><div class="content"><header class="hero">
 <span class="badge">内容整理自 X 社区实战分享 · 原创改写 · 持续更新</span>
@@ -301,7 +318,7 @@ const T=[
 const grid=document.getElementById('grid');
 let curF='all';const favs=new Set(JSON.parse(localStorage.getItem('favs')||'[]'));function toggleFav(btn){const k=btn.dataset.k;favs.has(k)?favs.delete(k):favs.add(k);localStorage.setItem('favs',JSON.stringify([...favs]));btn.textContent=favs.has(k)?'★':'☆';btn.classList.toggle('on',favs.has(k));toast(favs.has(k)?'已收藏':'已取消收藏');if(curF==='fav')render('fav')}
 function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1600)}
-function render(f){curF=f;const q=document.getElementById('search').value.trim();const list=T.filter(t=>(f==='all'||(f==='fav'?favs.has(t[2]):t[0]===f))&&(!q||(t[1]+t[2]+t[3]+t[4]).includes(q)));document.getElementById('empty').style.display=list.length?'none':'block';grid.innerHTML=list.map(t=>`<article class="card"><div class="cardtop"><span class="tag">${t[1]}</span><button class="fav ${favs.has(t[2])?'on':''}" data-k="${t[2]}" onclick="toggleFav(this)" title="收藏">${favs.has(t[2])?'★':'☆'}</button></div><h3>${t[2]}</h3><p>${t[3]}</p><div class="prompt">${t[4]}</div><button class="copy" onclick="copyPrompt(this)">复制模板</button></article>`).join('')}
+function render(f){curF=f;const q=document.getElementById('search').value.trim();const list=T.filter(t=>(f==='all'||(f==='fav'?favs.has(t[2]):t[0]===f))&&(!q||(t[1]+t[2]+t[3]+t[4]).includes(q)));document.getElementById('empty').style.display=list.length?'none':'block';grid.innerHTML=list.map(t=>`<article class="card"><div class="cardtop"><span class="tag">${t[1]}</span><button class="fav ${favs.has(t[2])?'on':''}" data-k="${t[2]}" onclick="toggleFav(this)" title="收藏">${favs.has(t[2])?'★':'☆'}</button></div><h3>${t[2]}</h3><p>${t[3]}</p><div class="prompt">${t[4]}</div><div class="cardfoot"><button class="sharebtn" onclick="shareTpl(this)">分享</button><button class="copy" onclick="copyPrompt(this)">复制模板</button></div></article>`).join('')}
 render('all');document.getElementById('search').addEventListener('input',()=>render(curF));
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.f)});
 function copyPrompt(btn){navigator.clipboard.writeText(btn.parentElement.querySelector('.prompt').innerText).then(()=>{btn.innerText='已复制 ✓';toast('模板已复制，去粘贴给 AI 吧');setTimeout(()=>btn.innerText='复制模板',1500)})}
@@ -350,5 +367,12 @@ window.addEventListener('hashchange',route);route();
 function heroSearch(){const q=document.getElementById('heroQ').value.trim();location.hash='#templates';setTimeout(()=>{const i=document.getElementById('search');i.value=q;i.dispatchEvent(new Event('input'));},60);}
 document.getElementById('heroQ').addEventListener('keydown',e=>{if(e.key==='Enter')heroSearch();});
 </script>
-<button id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button><script>addEventListener("scroll",()=>{document.getElementById("topBtn").style.display=scrollY>600?"block":"none"});addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();location.hash="#templates";setTimeout(()=>document.getElementById("search").focus(),80)}})</script></body>
+<button id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button><script>addEventListener("scroll",()=>{document.getElementById("topBtn").style.display=scrollY>600?"block":"none"});addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();location.hash="#templates";setTimeout(()=>document.getElementById("search").focus(),80)}})</script>
+<script>
+function shareTpl(btn){const card=btn.closest('.card');const title=card.querySelector('h3').innerText;const url=location.origin+location.pathname+'#templates';const text='【AI提示词学院】'+title+'\n'+url;if(navigator.share){navigator.share({title,text,url}).catch(()=>{})}else{navigator.clipboard.writeText(text);toast('分享文案已复制')}}
+const tb=document.getElementById('themeBtn');function setTheme(d){document.body.classList.toggle('dark',d);tb.textContent=d?'☀️':'🌙';localStorage.setItem('theme',d?'dark':'light')}
+tb.onclick=()=>setTheme(!document.body.classList.contains('dark'));
+if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&matchMedia('(prefers-color-scheme: dark)').matches))setTheme(true);
+</script>
+</body>
 </html>
