@@ -399,7 +399,7 @@ if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&matc
 </script>
 
 <script>
-function randomTpl(){const t=T[Math.floor(Math.random()*T.length)];const q=document.getElementById('search');q.value=t[2];render('all');document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));toast('随机抽中：'+t[2])}
+function randomTpl(){const t=T[Math.floor(Math.random()*T.length)];const q=document.getElementById('search');q.value='';render(t[0]);const cards=[...document.querySelectorAll('#grid .card')];cards.forEach(c=>{if(!c.querySelector('h3').textContent.includes(t[2].slice(0,6)))c.style.display='none'});document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));toast('随机抽中：'+t[2])}
 function exportFavs(){const list=T.filter(t=>favs.has(t[2]));if(!list.length){toast('还没有收藏，先点星标收藏几个');return}const txt=list.map(t=>'【'+t[1]+'】'+t[2]+'\n'+t[4]).join('\n\n---\n\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='我的提示词收藏.txt';a.click();toast('已导出 '+list.length+' 个收藏')}
 </script>
 </body>
