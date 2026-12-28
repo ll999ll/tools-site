@@ -201,7 +201,7 @@ body.dark .daily{background:#131e33}
 <h2 class="sec" id="templates">提示词模板库</h2>
 <p class="sub">今日新增 3 个（10 倍提速、夜间工厂、规则瘦身）。点「複製模板」，把【】換成你的情況，直接发给 ChatGPT、Claude、DeepSeek、豆包都行。</p>
 <div class="filters">
-<button class="on" data-f="all">全部</button><button data-f="fav">★ 我的收藏</button><button data-f="ask">提问技巧</button><button data-f="write">写作办公</button><button data-f="decide">决策分析</button><button data-f="agent">Agent 进阶</button><button data-f="video">AI 视频</button><button data-f="code">编程开发</button><button data-f="study">学习考试</button><button data-f="market">营销运营</button><button data-f="data">数据分析</button><button data-f="image">图片生成</button>
+<button class="on" data-f="all">全部</button><button data-f="fav">★ 我的收藏</button><button onclick="randomTpl()">🎲 随机来一个</button><button onclick="exportFavs()">⬇ 导出收藏</button><button data-f="ask">提问技巧</button><button data-f="write">写作办公</button><button data-f="decide">决策分析</button><button data-f="agent">Agent 进阶</button><button data-f="video">AI 视频</button><button data-f="code">编程开发</button><button data-f="study">学习考试</button><button data-f="market">营销运营</button><button data-f="data">数据分析</button><button data-f="image">图片生成</button>
 </div>
 <input class="search" id="search" placeholder="🔍 搜索模板：试试「简历」「决策」「视频」…">
 <div class="grid" id="grid" style="margin-top:16px"></div>
@@ -396,6 +396,11 @@ if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&matc
 
 <script>
 (function(){const day=Math.floor(Date.now()/864e5);const t=T[day%T.length];const el=document.getElementById('dailyTpl');if(el)el.innerHTML='<span class="dt">📅 今日模板 · '+t[1]+'</span><h3>'+t[2]+'</h3><p>'+t[3]+'</p><button class="copy" onclick="navigator.clipboard.writeText(T['+(day%T.length)+'][4]);toast(\'今日模板已复制\')">复制今日模板</button> <button class="sharebtn" onclick="location.hash=\'#templates\'">看全部 →</button>'})();
+</script>
+
+<script>
+function randomTpl(){const t=T[Math.floor(Math.random()*T.length)];const q=document.getElementById('search');q.value=t[2];render('all');document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));toast('随机抽中：'+t[2])}
+function exportFavs(){const list=T.filter(t=>favs.has(t[2]));if(!list.length){toast('还没有收藏，先点星标收藏几个');return}const txt=list.map(t=>'【'+t[1]+'】'+t[2]+'\n'+t[4]).join('\n\n---\n\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='我的提示词收藏.txt';a.click();toast('已导出 '+list.length+' 个收藏')}
 </script>
 </body>
 </html>
