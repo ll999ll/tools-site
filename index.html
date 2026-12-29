@@ -159,6 +159,29 @@ body.dark .daily{background:#131e33}
 .daily .dt{font-weight:800;font-size:16px;color:var(--primary)}
 .daily h3{margin:8px 0 6px;font-size:18px}
 .daily p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 12px;max-width:none}
+
+/* UI动效合集落地: LiquidGlass/Motion/NumberFlow/ReactBits/MagicUI/Easing */
+:root{--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-out:cubic-bezier(.22,1,.36,1)}
+nav{background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+body.dark nav{background:rgba(19,30,51,.72)}
+.card,.step,.catgrid a,.stat{transition:transform .45s var(--ease-spring),box-shadow .45s var(--ease-out)}
+.card:hover{transform:translateY(-5px) scale(1.012)}
+.catgrid a:hover{transform:translateY(-3px) scale(1.03)}
+.copy,.cta,.herosearch button{transition:transform .35s var(--ease-spring),background .25s}
+.copy:active,.cta:active{transform:scale(.94)}
+h1 .grad{background:linear-gradient(90deg,#1677ff,#7c3aed,#06b6d4,#1677ff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.hero:before{content:"";position:absolute;inset:-40% -20%;background:radial-gradient(420px 220px at 78% 22%,rgba(124,58,237,.22),transparent 65%),radial-gradient(380px 200px at 12% 85%,rgba(6,182,212,.2),transparent 65%);animation:drift 11s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0)}to{transform:translate3d(2%,2%,0)}}
+.filters button{transition:all .35s var(--ease-spring)}
+.filters button:active{transform:scale(.93)}
+.fav{transition:transform .35s var(--ease-spring)}
+.fav:active{transform:scale(1.45) rotate(18deg)}
+aside a{transition:all .3s var(--ease-out)}
+aside a:hover{transform:translateX(3px)}
+#themeBtn{transition:transform .5s var(--ease-spring)}
+#themeBtn:active{transform:rotate(160deg) scale(.9)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI 提示词学院","url":"https://tools-site-kk7x.onrender.com/","description":"每天更新的 AI 提示词教程与可复制模板，覆盖提问、写作、决策、Agent、编程、学习、营销、数据、图片、视频十大场景。","inLanguage":"zh-CN"}</script>
 </head>
@@ -405,6 +428,11 @@ if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&matc
 <script>
 function randomTpl(){const t=T[Math.floor(Math.random()*T.length)];const q=document.getElementById('search');q.value='';render(t[0]);const cards=[...document.querySelectorAll('#grid .card')];cards.forEach(c=>{if(!c.querySelector('h3').textContent.includes(t[2].slice(0,6)))c.style.display='none'});document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));toast('随机抽中：'+t[2])}
 function exportFavs(){const list=T.filter(t=>favs.has(t[2]));if(!list.length){toast('还没有收藏，先点星标收藏几个');return}const txt=list.map(t=>'【'+t[1]+'】'+t[2]+'\n'+t[4]).join('\n\n---\n\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='我的提示词收藏.txt';a.click();toast('已导出 '+list.length+' 个收藏')}
+</script>
+
+<script>
+// NumberFlow风格数字滚动
+(function(){document.querySelectorAll('.stat b').forEach(el=>{const n=parseInt(el.textContent);if(!n)return;let cur=0;const step=Math.max(1,Math.round(n/28));const iv=setInterval(()=>{cur+=step;if(cur>=n){cur=n;clearInterval(iv)}el.textContent=cur},36)})})();
 </script>
 </body>
 </html>
